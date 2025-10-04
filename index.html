@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Coffee House - Business Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ae65;
+            --primary-dark: #008f52;
+            --primary-light: #e6f7f0;
+            --text-dark: #1a1a1a;
+            --text-gray: #6b7280;
+            --border-gray: #e5e7eb;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0, 174, 101, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 174, 101, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 174, 101, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Mona Sans", sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .top-nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .btn-auth {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-auth:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section with Cover */
+        .hero-section {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            overflow: hidden;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        /* Business Header Card */
+        .business-header {
+            max-width: 1400px;
+            margin: -100px auto 0;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .business-card {
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            border: 3px solid var(--primary-light);
+        }
+
+        .business-top {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .business-logo-wrapper {
+            position: relative;
+        }
+
+        .business-logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 20px;
+            border: 4px solid var(--primary);
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+
+        .logo-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .business-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .business-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .business-title h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .verified-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .business-category {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .business-category i {
+            color: var(--primary);
+        }
+
+        .business-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.8rem;
+            background: var(--primary-light);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-top: 0.2rem;
+        }
+
+        .business-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-follow {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-follow:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-call {
+            background: linear-gradient(135deg, #00ae65, #00d97e);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-call:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Section Navigation */
+        .section-nav {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 63px;
+            z-index: 998;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .section-nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .section-nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .section-nav-item {
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-nav-item:hover,
+        .section-nav-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        .content-section {
+            scroll-margin-top: 140px;
+        }
+
+        .section-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            border: 1px solid var(--primary-light);
+            transition: all 0.3s;
+        }
+
+        .section-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        /* About Section */
+        .about-text {
+            color: var(--text-gray);
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: var(--white);
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 174, 101, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Contact & Location Cards */
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--primary-light);
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+        }
+
+        .info-title i {
+            color: var(--primary);
+        }
+
+        .contact-list,
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item,
+        .location-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--primary-light);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover,
+        .location-row:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .contact-item:hover .contact-info a,
+        .location-row:hover {
+            color: var(--white);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 0.2rem;
+        }
+
+        .location-row i {
+            color: var(--primary);
+            margin-top: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item:hover .location-row i {
+            color: var(--white);
+        }
+
+        /* Business Owner Card */
+     .owner-card {
+    /* display: flex; */
+    /* align-items: center; */
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-light), #f0fdf4);
+    border-radius: 16px;
+    border: 2px solid var(--primary);
+}
+
+        .owner-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .owner-info {
+            flex: 1;
+        }
+
+     .owner-title {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    font-weight: 600;
+    margin-top: 0.6rem;
+}
+
+        .owner-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 0.2rem;
+        }
+
+        .btn-follow-owner {
+            padding: 0.6rem 1.2rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            margin-top: 0.7rem;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-follow-owner:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Reviews Section */
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-light), #f0fdf4);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+        }
+
+        .rating-large {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        .rating-count {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .rating-bars {
+            flex: 1;
+        }
+
+        .rating-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .rating-bar-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            min-width: 60px;
+            font-weight: 600;
+        }
+
+        .rating-bar-container {
+            flex: 1;
+            height: 10px;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transition: width 0.3s;
+        }
+
+        .rating-bar-count {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            min-width: 35px;
+            font-weight: 600;
+        }
+
+        /* Review Form */
+        .review-form {
+            background: var(--primary-light);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+        }
+
+        .review-form h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-form h3 i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 0.6rem;
+            font-size: 2.2rem;
+        }
+
+        .star {
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .star.active,
+        .star:hover {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Review List */
+        .review-item {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--primary-light);
+            transition: all 0.3s;
+        }
+
+        .review-item:hover {
+            background: var(--primary-light);
+            border-radius: 12px;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 0.2rem;
+        }
+
+        .review-rating {
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+
+        .review-text {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: modalZoom 0.3s ease-out;
+        }
+
+        @keyframes modalZoom {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 174, 101, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--primary-dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-nav:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-prev {
+            left: -70px;
+        }
+
+        .modal-next {
+            right: -70px;
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: var(--white);
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .content-right {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 200px;
+            }
+
+            .business-header {
+                margin-top: -80px;
+            }
+
+            .business-card {
+                padding: 1.5rem;
+            }
+
+            .business-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .business-logo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .business-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .business-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+
+            .stat-value {
+                font-size: 1.3rem;
+            }
+
+            .business-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-nav {
+                top: 57px;
+            }
+
+            .section-nav-container {
+                padding: 0 0.5rem;
+            }
+
+            .section-nav-item {
+                padding: 1rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+                margin: 1.5rem auto;
+            }
+
+            .section-card,
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .section-title,
+            .info-title {
+                font-size: 1.3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-summary {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .rating-bars {
+                width: 100%;
+            }
+
+            .content-right {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-nav {
+                width: 45px;
+                height: 45px;
+            }
+
+            .modal-prev {
+                left: 10px;
+            }
+
+            .modal-next {
+                right: 10px;
+            }
+
+            .modal-close {
+                top: 10px;
+                right: 10px;
+            }
+
+            /* Mobile App Style */
+            body {
+                background: var(--white);
+            }
+
+            .section-card,
+            .info-card {
+                border-radius: 16px;
+                margin-bottom: 1rem;
+            }
+
+            .content-section {
+                scroll-margin-top: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item {
+                padding: 0.6rem;
+            }
+
+            .rating-number {
+                font-size: 2.5rem;
+            }
+
+            .top-nav-container {
+                padding: 0.6rem 1rem;
+            }
+
+            .nav-brand {
+                font-size: 1rem;
+            }
+
+            .btn-auth {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            z-index: 10000;
+            transition: width 0.1s;
+        }
+        /* Enhanced Mobile Responsiveness - 390px and below */
+@media (max-width: 390px) {
+    /* Top Navigation */
+    .top-nav-container {
+        padding: 0.5rem 0.8rem;
+    }
+
+    .nav-brand {
+        font-size: 0.9rem;
+        gap: 0.3rem;
+    }
+
+    .nav-brand i {
+        font-size: 0.9rem;
+    }
+
+    .btn-auth {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        border-radius: 20px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        height: 150px;
+    }
+
+    /* Business Header */
+    .business-header {
+        margin-top: -60px;
+        padding: 0 0.8rem;
+    }
+
+    .business-card {
+        padding: 1rem;
+        border-radius: 16px;
+        border-width: 2px;
+    }
+
+    .business-top {
+        gap: 1rem;
+    }
+
+    .business-logo {
+        width: 70px;
+        height: 70px;
+        border-radius: 12px;
+        border-width: 3px;
+    }
+
+    .logo-badge {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+        border-width: 2px;
+    }
+
+    .business-title {
+        gap: 0.5rem;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .business-title h1 {
+        font-size: 1.2rem;
+        text-align: center;
+    }
+
+    .verified-badge {
+        padding: 0.3rem 0.7rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        gap: 0.3rem;
+    }
+
+    .business-category {
+        font-size: 0.85rem;
+        justify-content: center;
+    }
+
+    /* Stats Grid - 2 columns on very small screens */
+    .business-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .stat-item {
+        padding: 0.5rem 0.3rem;
+        border-radius: 8px;
+    }
+
+    .stat-value {
+        font-size: 1.1rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    /* Action Buttons */
+    .business-actions {
+        gap: 0.6rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1.2rem;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        gap: 0.4rem;
+    }
+
+    .btn i {
+        font-size: 0.85rem;
+    }
+
+    /* Section Navigation */
+    .section-nav {
+        top: 54px;
+    }
+
+    .section-nav-container {
+        padding: 0 0.3rem;
+    }
+
+    .section-nav-item {
+        padding: 0.8rem 0.8rem;
+        font-size: 0.8rem;
+        gap: 0.3rem;
+    }
+
+    .section-nav-item i {
+        font-size: 0.85rem;
+    }
+
+    /* Main Content */
+    .main-content {
+        padding: 0 0.8rem;
+        margin: 1rem auto;
+        gap: 1rem;
+    }
+
+    /* Section Cards */
+    .section-card,
+    .info-card {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.8rem;
+    }
+
+    .section-title,
+    .info-title {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        gap: 0.5rem;
+    }
+
+    .section-title i,
+    .info-title i {
+        font-size: 1.1rem;
+    }
+
+    /* About Section */
+    .about-text {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+        gap: 0.6rem;
+    }
+
+    .gallery-item {
+        border-radius: 10px;
+    }
+
+    .gallery-caption {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    /* Contact Items */
+    .contact-item,
+    .location-row {
+        padding: 0.8rem;
+        gap: 0.8rem;
+        border-radius: 10px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .contact-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+    }
+
+    .contact-info {
+        font-size: 0.85rem;
+    }
+
+    .contact-info a {
+        font-size: 0.85rem;
+        word-break: break-word;
+    }
+
+    .contact-label {
+        font-size: 0.75rem;
+    }
+
+    .location-row {
+        font-size: 0.85rem;
+        align-items: flex-start;
+    }
+
+    .location-row i {
+        font-size: 0.95rem;
+        margin-top: 0.1rem;
+    }
+
+    /* Owner Card */
+    .owner-card {
+        padding: 1rem;
+        gap: 0.8rem;
+        border-radius: 12px;
+    }
+
+    .owner-avatar {
+        width: 55px;
+        height: 55px;
+        border-width: 3px;
+    }
+
+    .owner-title {
+        font-size: 0.75rem;
+        margin-top: 0.4rem;
+    }
+
+    .owner-name {
+        font-size: 1rem;
+    }
+
+    .btn-follow-owner {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+    }
+
+    /* Reviews Section */
+    .rating-summary {
+        padding: 1.2rem;
+        gap: 1.2rem;
+        border-radius: 12px;
+    }
+
+    .rating-number {
+        font-size: 2rem;
+    }
+
+    .rating-stars {
+        font-size: 1rem;
+    }
+
+    .rating-count {
+        font-size: 0.85rem;
+    }
+
+    .rating-bar-label {
+        font-size: 0.8rem;
+        min-width: 50px;
+    }
+
+    .rating-bar-container {
+        height: 8px;
+    }
+
+    .rating-bar-count {
+        font-size: 0.75rem;
+        min-width: 30px;
+    }
+
+    /* Review Form */
+    .review-form {
+        padding: 1.2rem;
+        border-radius: 12px;
+        margin-bottom: 1.2rem;
+    }
+
+    .review-form h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .star-rating {
+        gap: 0.4rem;
+        font-size: 1.8rem;
+    }
+
+    .form-input,
+    .form-textarea {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+        border-radius: 10px;
+    }
+
+    .form-textarea {
+        min-height: 100px;
+    }
+
+    .btn-submit {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+
+    /* Review List */
+    .review-item {
+        padding: 1rem;
+    }
+
+    .reviewer-avatar {
+        width: 40px;
+        height: 40px;
+        border-width: 2px;
+    }
+
+    .reviewer-name {
+        font-size: 0.9rem;
+    }
+
+    .review-date {
+        font-size: 0.75rem;
+    }
+
+    .review-rating {
+        font-size: 0.9rem;
+    }
+
+    .review-text {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    /* Modal */
+    .modal-content {
+        max-width: 95%;
+        max-height: 85%;
+    }
+
+    .modal-image {
+        border-radius: 10px;
+    }
+
+    .modal-close {
+        top: 5px;
+        right: 5px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+
+    .modal-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+
+    .modal-prev {
+        left: 5px;
+    }
+
+    .modal-next {
+        right: 5px;
+    }
+
+    .modal-caption {
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+
+    /* Content Section Scroll Offset */
+    .content-section {
+        scroll-margin-top: 110px;
+    }
+}
+
+/* Additional adjustments for very small screens (360px and below) */
+@media (max-width: 360px) {
+    .nav-brand {
+        font-size: 0.85rem;
+    }
+
+    .business-title h1 {
+        font-size: 1.1rem;
+    }
+
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .stat-label {
+        font-size: 0.65rem;
+    }
+
+    .section-title,
+    .info-title {
+        font-size: 1rem;
+    }
+
+    .about-text {
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .section-nav-item {
+        padding: 0.7rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .rating-number {
+        font-size: 1.8rem;
+    }
+
+    .contact-info a {
+        font-size: 0.8rem;
+    }
+}
+
+/* Landscape orientation fixes for small screens */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero-section {
+        height: 120px;
+    }
+
+    .business-header {
+        margin-top: -50px;
+    }
+
+    .business-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .modal-content {
+        max-height: 80vh;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-container">
+            <a href="#" class="nav-brand">
+                <i class="fas fa-store"></i> BusinessHub
+            </a>
+            <div class="nav-actions">
+                <a href="#" class="btn-auth">Sign In / Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Cover Section -->
+    <div class="hero-section">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&h=300&fit=crop" alt="Cover" class="cover-image">
+    </div>
+
+    <!-- Business Header -->
+    <div class="business-header">
+        <div class="business-card">
+            <div class="business-top">
+                <div class="business-logo-wrapper">
+                    <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=110&h=110&fit=crop" alt="Business Logo" class="business-logo">
+                    <div class="logo-badge">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                </div>
+               
+                <div class="business-info">
+                    <div class="business-title">
+                        <h1>Premium Coffee House</h1>
+                        <span class="verified-badge">
+                            <i class="fas fa-check-circle"></i> Verified
+                        </span>
+                    </div>
+                   
+                    <div class="business-category">
+                        <i class="fas fa-coffee"></i> Coffee Shop & Café
+                    </div>
+
+                    <div class="business-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">4.8</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">1.2K</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">324</span>
+                            <span class="stat-label">Reviews</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">15K</span>
+                            <span class="stat-label">Views</span>
+                        </div>
+                       
+                    </div>
+
+                    <div class="business-actions">
+                        <button class="btn btn-follow" id="followBtn">
+                            <i class="fas fa-plus"></i> Follow
+                        </button>
+                        <button class="btn btn-call" id="callBtn">
+                            <i class="fas fa-phone"></i> Call Now
+                        </button>
+                        <button class="btn btn-outline" id="shareBtn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Navigation -->
+    <nav class="section-nav">
+        <div class="section-nav-container">
+            <a href="#about" class="section-nav-item" data-section="about">
+                <i class="fas fa-info-circle"></i> About
+            </a>
+            <a href="#gallery" class="section-nav-item" data-section="gallery">
+                <i class="fas fa-images"></i> Gallery
+            </a>
+            <a href="#reviews" class="section-nav-item" data-section="reviews">
+                <i class="fas fa-star"></i> Reviews
+            </a>
+            <a href="#contact" class="section-nav-item" data-section="contact">
+                <i class="fas fa-address-book"></i> Contact
+            </a>
+            <a href="#location" class="section-nav-item" data-section="location">
+                <i class="fas fa-map-marker-alt"></i> Location
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Left Column -->
+        <div class="content-left">
+            <!-- About Section -->
+            <section id="about" class="content-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </h2>
+                    <p class="about-text">
+                        Welcome to Premium Coffee House, where passion meets perfection in every cup. Since 2015, we've been serving the finest artisan coffee, crafted from ethically sourced beans and roasted to perfection. Our cozy atmosphere provides the perfect backdrop for meetings, work sessions, or simply enjoying a moment of tranquility.
+                        <br><br>
+                        We pride ourselves on our commitment to quality, sustainability, and community. Each cup is carefully prepared by our skilled baristas who are passionate about the craft of coffee making. Whether you're a coffee connoisseur or just looking for a great place to relax, we're here to make your experience memorable.
+                        <br><br>
+                        Our menu features a wide variety of specialty drinks, from classic espresso to innovative seasonal creations. We also offer a selection of fresh pastries, sandwiches, and light meals, all made with locally sourced ingredients. Come visit us and discover why we're the neighborhood's favorite coffee destination!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section id="gallery" class="content-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-images"></i> Gallery
+                    </h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-index="0">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=600&fit=crop" alt="Gallery 1">
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-caption">Artisan Coffee Creations</div>
+                        </div>
+                        <div class="gallery-item" data-index="1">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&h=600&fit=crop" alt="Gallery 2">
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-caption">Cozy Interior Space</div>
+                        </div>
+                        <div class="gallery-item" data-index="2">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=600&fit=crop" alt="Gallery 3">
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-caption">Fresh Pastries Daily</div>
+                        </div>
+                        <div class="gallery-item" data-index="3">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=600&fit=crop" alt="Gallery 4">
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-caption">Perfect Latte Art</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="content-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i> Reviews & Ratings
+                    </h2>
+
+                    <!-- Rating Summary -->
+                    <div class="rating-summary">
+                        <div class="rating-large">
+                            <div class="rating-number">4.8</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="rating-count">324 reviews</div>
+                        </div>
+                        <div class="rating-bars">
+                            <div class="rating-bar-item">
+                                <span class="rating-bar-label">5 stars</span>
+                                <div class="rating-bar-container">
+                                    <div class="rating-bar-fill" style="width: 75%"></div>
+                                </div>
+                                <span class="rating-bar-count">243</span>
+                            </div>
+                            <div class="rating-bar-item">
+                                <span class="rating-bar-label">4 stars</span>
+                                <div class="rating-bar-container">
+                                    <div class="rating-bar-fill" style="width: 15%"></div>
+                                </div>
+                                <span class="rating-bar-count">49</span>
+                            </div>
+                            <div class="rating-bar-item">
+                                <span class="rating-bar-label">3 stars</span>
+                                <div class="rating-bar-container">
+                                    <div class="rating-bar-fill" style="width: 6%"></div>
+                                </div>
+                                <span class="rating-bar-count">19</span>
+                            </div>
+                            <div class="rating-bar-item">
+                                <span class="rating-bar-label">2 stars</span>
+                                <div class="rating-bar-container">
+                                    <div class="rating-bar-fill" style="width: 3%"></div>
+                                </div>
+                                <span class="rating-bar-count">10</span>
+                            </div>
+                            <div class="rating-bar-item">
+                                <span class="rating-bar-label">1 star</span>
+                                <div class="rating-bar-container">
+                                    <div class="rating-bar-fill" style="width: 1%"></div>
+                                </div>
+                                <span class="rating-bar-count">3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Form -->
+                    <div class="review-form">
+                        <h3><i class="fas fa-pen"></i> Write a Review</h3>
+                        <form id="reviewForm">
+                            <div class="form-group">
+                                <label class="form-label">Your Rating</label>
+                                <div class="star-rating" id="starRating">
+                                    <i class="fas fa-star star" data-rating="1"></i>
+                                    <i class="fas fa-star star" data-rating="2"></i>
+                                    <i class="fas fa-star star" data-rating="3"></i>
+                                    <i class="fas fa-star star" data-rating="4"></i>
+                                    <i class="fas fa-star star" data-rating="5"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-input" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Your Review</label>
+                                <textarea class="form-textarea" placeholder="Share your experience with us..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-paper-plane"></i> Submit Review
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Review List -->
+                    <div class="review-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://i.pravatar.cc/50?img=1" alt="Reviewer" class="reviewer-avatar">
+                                    <div>
+                                        <div class="reviewer-name">Sarah Johnson</div>
+                                        <div class="review-date">2 days ago</div>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">
+                                Absolutely love this place! The coffee is always perfect and the atmosphere is so cozy. The staff is friendly and knowledgeable. My go-to spot for morning coffee!
+                            </p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://i.pravatar.cc/50?img=3" alt="Reviewer" class="reviewer-avatar">
+                                    <div>
+                                        <div class="reviewer-name">Michael Chen</div>
+                                        <div class="review-date">1 week ago</div>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">
+                                Great coffee and pastries. The only reason I'm not giving 5 stars is that it can get quite crowded during peak hours. But overall, highly recommend!
+                            </p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://i.pravatar.cc/50?img=5" alt="Reviewer" class="reviewer-avatar">
+                                    <div>
+                                        <div class="reviewer-name">Emily Rodriguez</div>
+                                        <div class="review-date">2 weeks ago</div>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">
+                                Perfect place for remote work! Fast WiFi, comfortable seating, and amazing coffee. The baristas really know their craft. Will definitely be back!
+                            </p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://i.pravatar.cc/50?img=8" alt="Reviewer" class="reviewer-avatar">
+                                    <div>
+                                        <div class="reviewer-name">David Park</div>
+                                        <div class="review-date">3 weeks ago</div>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">
+                                The best coffee in town, hands down! Love the attention to detail in every cup. The pastries are also delicious. This is my happy place!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="content-right">
+            <!-- Contact Information -->
+            <section id="contact" class="content-section">
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <i class="fas fa-address-book"></i> Contact Info
+                    </h3>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-info">
+                                <div class="contact-label">Phone</div>
+                                <a href="tel:+1234567890">+1 (234) 567-8900</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info">
+                                <div class="contact-label">Email</div>
+                                <a href="mailto:info@premiumcoffee.com">info@premiumcoffee.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="contact-info">
+                                <div class="contact-label">Website</div>
+                                <a href="https://premiumcoffee.com" target="_blank">premiumcoffee.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location -->
+            <section id="location" class="content-section">
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </h3>
+                    <div class="location-info">
+                        <div class="location-row">
+                            <i class="fas fa-map-pin"></i>
+                            <div>
+                                <strong>Address:</strong><br>
+                                123 Coffee Street, Downtown District
+                            </div>
+                        </div>
+                        <div class="location-row">
+                            <i class="fas fa-city"></i>
+                            <div>
+                                <strong>City:</strong><br>
+                                New York, NY 10001
+                            </div>
+                        </div>
+                        <div class="location-row">
+                            <i class="fas fa-landmark"></i>
+                            <div>
+                                <strong>Landmark:</strong><br>
+                                Next to Central Park, opposite City Library
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Business Owner -->
+            <div class="info-card">
+                <h3 class="info-title">
+                    <i class="fas fa-user-tie"></i> Business Owner
+                </h3>
+                <div class="owner-card">
+                    <img src="https://i.pravatar.cc/70?img=12" alt="Owner" class="owner-avatar">
+                    <div class="owner-info">
+                        <div class="owner-title">Owner</div>
+                        <div class="owner-name">James Anderson</div>
+                    </div>
+                    <button class="btn-follow-owner" id="followOwnerBtn">
+                        <i class="fas fa-user-plus"></i> Follow
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="modal" id="galleryModal">
+        <button class="modal-close" id="modalClose">×</button>
+        <button class="modal-nav modal-prev" id="modalPrev">‹</button>
+        <button class="modal-nav modal-next" id="modalNext">›</button>
+        <div class="modal-content">
+            <img src="" alt="Gallery Image" class="modal-image" id="modalImage">
+            <div class="modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Gallery Data
+        const galleryData = [
+            {
+                src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&h=1000&fit=crop',
+                caption: 'Artisan Coffee Creations'
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000&h=1000&fit=crop',
+                caption: 'Cozy Interior Space'
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1000&h=1000&fit=crop',
+                caption: 'Fresh Pastries Daily'
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1000&h=1000&fit=crop',
+                caption: 'Perfect Latte Art'
+            }
+        ];
+
+        let currentImageIndex = 0;
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // Section Navigation Active State
+        const sections = document.querySelectorAll('.content-section');
+        const navItems = document.querySelectorAll('.section-nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 140;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Gallery Modal Functions
+        const modal = document.getElementById('galleryModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+
+        function openModal(index) {
+            currentImageIndex = index;
+            updateModalImage();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateModalImage() {
+            modalImage.src = galleryData[currentImageIndex].src;
+            modalCaption.textContent = galleryData[currentImageIndex].caption;
+        }
+
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryData.length) % galleryData.length;
+            updateModalImage();
+        }
+
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryData.length;
+            updateModalImage();
+        }
+
+        // Event Listeners for Gallery
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const index = parseInt(item.getAttribute('data-index'));
+                openModal(index);
+            });
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', showPrevImage);
+        modalNext.addEventListener('click', showNextImage);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (modal.classList.contains('active')) {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') showPrevImage();
+                if (e.key === 'ArrowRight') showNextImage();
+            }
+        });
+
+        // Star Rating
+        const stars = document.querySelectorAll('.star');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-rating'));
+                updateStars();
+            });
+
+            star.addEventListener('mouseenter', () => {
+                const rating = parseInt(star.getAttribute('data-rating'));
+                highlightStars(rating);
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', () => {
+            updateStars();
+        });
+
+        function highlightStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function updateStars() {
+            highlightStars(selectedRating);
+        }
+
+        // Review Form Submission
+        document.getElementById('reviewForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (selectedRating === 0) {
+                alert('Please select a rating!');
+                return;
+            }
+            alert('Thank you for your review! ⭐');
+            e.target.reset();
+            selectedRating = 0;
+            updateStars();
+        });
+
+        // Follow Button
+        const followBtn = document.getElementById('followBtn');
+        followBtn.addEventListener('click', function() {
+            if (this.innerHTML.includes('Follow')) {
+                this.innerHTML = '<i class="fas fa-check"></i> Following';
+                this.style.background = 'linear-gradient(135deg, #6b7280, #4b5563)';
+            } else {
+                this.innerHTML = '<i class="fas fa-plus"></i> Follow';
+                this.style.background = '';
+            }
+        });
+
+        // Follow Owner Button
+        const followOwnerBtn = document.getElementById('followOwnerBtn');
+        followOwnerBtn.addEventListener('click', function() {
+            if (this.innerHTML.includes('Follow')) {
+                this.innerHTML = '<i class="fas fa-check"></i> Following';
+                this.style.background = '#6b7280';
+            } else {
+                this.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
+                this.style.background = '';
+            }
+        });
+
+        // Call Button
+        document.getElementById('callBtn').addEventListener('click', () => {
+            window.location.href = 'tel:+1234567890';
+        });
+
+        // Share Button
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Premium Coffee House',
+                    text: 'Check out this amazing coffee shop!',
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                const btn = document.getElementById('shareBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Link Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            }
+        });
+
+        // Add Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-card, .info-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
